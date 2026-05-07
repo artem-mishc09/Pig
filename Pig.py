@@ -62,8 +62,11 @@ pl2 = Plat('line.png', 650, 250, 4, width=65, height=85)
 
 pig = Pig('pig.png', 350,100,0,psy=3,psx=3)
 
-
 font = font.SysFont('Arial',70)
+
+
+wait = 30
+speed_sc = 0
 
 while game:
     for e in event.get():
@@ -80,6 +83,7 @@ while game:
     if pl1w!=True and pl2w!=True:
         window.blit(background,(0,0))
 
+        
         pl1.update_l()
         pl1.reset()
 
@@ -95,6 +99,25 @@ while game:
 
         if sprite.collide_rect(pl2, pig):
             pig.psx*=-1
+
+        if wait==0:
+            
+            speed_sc += 1
+            if speed_sc >= 10:
+                speed_sc = 0
+                if pig.psx < 0:
+                    pig.psx-=1
+                else:
+                    pig.psx+=1
+                
+                if pig.psy < 0:
+                    pig.psy-=1
+                else:
+                    pig.psy+=1
+            wait = 30
+            
+        else:
+            wait-=1
 
         if pig.rect.x >= 710:
             pl2w = True
