@@ -27,15 +27,13 @@ class GameSprite(sprite.Sprite):
     def reset(self):
         window.blit(self.image, (self.rect.x, self.rect.y))
 
-finish = False
+pl1w = False
+pl2w = False
 
 class Pig(GameSprite):
-    global finish
     def update(self):
         self.rect.x+=self.psx
         self.rect.y+=self.psy
-        if self.rect.x >= 700 or self.rect.x <= 0:
-            finish = True
         if self.rect.y >= 450 or self.rect.y <= 0:
             self.psy*= -1
         
@@ -65,12 +63,21 @@ pl2 = Plat('line.png', 650, 250, 4, width=65, height=85)
 pig = Pig('pig.png', 350,100,0,psy=3,psx=3)
 
 
+font = font.SysFont('Arial',70)
+
 while game:
     for e in event.get():
         if e.type == QUIT:
             game = False
 
-    if finish!= True:
+    if pl1w:
+        window.blit(win1,(100,210))
+    
+    if pl2w:
+        window.blit(win2,(100,210))
+        
+
+    if pl1w!=True and pl2w!=True:
         window.blit(background,(0,0))
 
         pl1.update_l()
@@ -88,7 +95,17 @@ while game:
 
         if sprite.collide_rect(pl2, pig):
             pig.psx*=-1
+
+        if pig.rect.x >= 710:
+            pl2w = True
+            win2 = font.render('Игрок 1 выиграл!',1,(0,255,0))
+
         
-        display.update()
-        clock.tick(FPS)
+        if pig.rect.x <= -70:
+            pl1w = True
+            win1 = font.render('Игрок 2 выиграл!',1,(0,255,0))
+
+        
+    display.update()
+    clock.tick(FPS)
         
